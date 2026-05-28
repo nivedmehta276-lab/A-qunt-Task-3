@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Victoria's Secret — Team Venus Campaign Strategy</title>
+<meta name="description" content="Victoria's Secret Social Media & Campaign Strategy — Team Venus Summer Task #3. Interactive strategy microsite covering brand state, global risk assessment, sentiment analysis, audience personas, and campaign rollout.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  color: #F5F0EB;
+  background: #0D0D0D;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== COLOR TOKENS ========== */
+:root {
+  --vs-red: #C8102E;
+  --vs-black: #0D0D0D;
+  --vs-offwhite: #F5F0EB;
+  --vs-warmgray: #B8B0A8;
+  --vs-gold: #C9A84C;
+  --vs-burgundy: #6B1A2A;
+  --vs-cream: #FAF6F1;
+  --risk-red: #E84040;
+  --risk-amber: #E8943A;
+  --risk-green: #2E9C6A;
+}
+
+/* ========== TYPOGRAPHY ========== */
+.font-display { font-family: 'Playfair Display', serif; }
+.font-body { font-family: 'DM Sans', sans-serif; }
+.font-quote { font-family: 'Libre Baskerville', serif; }
+
+/* ========== NAVIGATION ========== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  z-index: 1000;
+  transition: background 0.4s ease, color 0.4s ease;
+  background: rgba(13,13,13,0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+nav.light-nav {
+  background: rgba(245,240,235,0.95);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: #F5F0EB;
+  letter-spacing: 0.02em;
+  transition: color 0.4s ease;
+  white-space: nowrap;
+}
+nav.light-nav .nav-logo { color: #0D0D0D; }
+
+.nav-dots {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3A3A3A;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  border: none;
+  padding: 0;
+  outline: none;
+}
+.nav-dot:focus-visible { outline: 2px solid var(--vs-red); outline-offset: 3px; }
+nav.light-nav .nav-dot { background: var(--vs-warmgray); }
+.nav-dot.active {
+  background: var(--vs-red);
+  width: 10px;
+  height: 10px;
+}
+.nav-page-name {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--vs-warmgray);
+  transition: color 0.4s ease;
+  white-space: nowrap;
+  min-width: 140px;
+  text-align: right;
+}
+nav.light-nav .nav-page-name { color: #5A5550; }
+
+/* ========== PAGES CONTAINER ========== */
+.pages-container {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+}
+.pages-container::-webkit-scrollbar { display: none; }
+.pages-container { -ms-overflow-style: none; scrollbar-width: none; }
+
+.page {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  overflow: visible;
+  position: relative;
+}
+
+/* ========== SECTION ENTRANCE ANIMATION ========== */
+.section-heading {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.1s;
+}
+.section-heading.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== PAGE 1: HERO ========== */
+#page-1 {
+  background: var(--vs-black);
+  display: flex;
+  flex-direction: column;
+}
+.hero-content {
+  display: flex;
+  flex: 1;
+  padding: 90px 60px 40px 60px;
+  gap: 40px;
+  align-items: center;
+}
+.hero-left {
+  width: 55%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vs-warmgray);
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 72px;
+  color: var(--vs-offwhite);
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+.hero-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 28px;
+  color: var(--vs-red);
+  margin-bottom: 28px;
+}
+.hero-tagline {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--vs-warmgray);
+  line-height: 1.7;
+  max-width: 420px;
+  margin-bottom: 40px;
+}
+.hero-cta-strip {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.hero-cta-item {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--vs-warmgray);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: color 0.35s ease;
+}
+.hero-cta-item:hover { color: var(--vs-offwhite); }
+.hero-cta-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--vs-red);
+  flex-shrink: 0;
+}
+
+/* Metric Cards */
+.hero-right {
+  width: 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  max-width: 440px;
+}
+.metric-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(200,16,46,0.2);
+  padding: 20px;
+  border-radius: 4px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.metric-card.animated {
+  opacity: 1;
+  transform: translateY(0);
+}
+.metric-card:hover {
+  border-color: rgba(200,16,46,0.5);
+  box-shadow: 0 4px 20px rgba(200,16,46,0.1);
+}
+.metric-number {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 42px;
+  color: var(--vs-offwhite);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.metric-label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--vs-warmgray);
+}
+
+/* Ticker */
+.ticker-strip {
+  width: 100%;
+  overflow: hidden;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+}
+.ticker-inner {
+  display: flex;
+  white-space: nowrap;
+  animation: ticker 45s linear infinite;
+}
+.ticker-text {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 12px;
+  color: var(--vs-warmgray);
+  padding-right: 60px;
+}
+.ticker-text .ticker-sep {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--vs-red);
+  margin: 0 20px;
+  vertical-align: middle;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ========== PAGE 2: RISK MAP ========== */
+#page-2 {
+  background: var(--vs-offwhite);
+  display: flex;
+  flex-direction: column;
+  padding-top: 56px;
+  padding-bottom: 30px;
+}
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 30px 60px 20px;
+}
+.map-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 42px;
+  color: #0D0D0D;
+}
+.map-legend {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.map-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 12px;
+  color: #5A5550;
+}
+.map-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.map-body {
+  flex: 1;
+  display: flex;
+  padding: 0 40px 30px;
+  gap: 0;
+  min-height: 0;
+}
+.map-container {
+  width: 65%;
+  background: #1A1A1A;
+  border-radius: 6px 0 0 6px;
+  overflow: hidden;
+  position: relative;
+}
+#chartdiv {
+  width: 100%;
+  height: 100%;
+}
+.map-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--vs-warmgray);
+  font-style: italic;
+}
+.info-panel {
+  width: 35%;
+  background: #1A1A1A;
+  border-radius: 0 6px 6px 0;
+  padding: 36px 32px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.info-panel::-webkit-scrollbar { width: 4px; }
+.info-panel::-webkit-scrollbar-track { background: transparent; }
+.info-panel::-webkit-scrollbar-thumb { background: #3A3A3A; border-radius: 2px; }
+.info-default {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.info-default p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--vs-warmgray);
+  max-width: 220px;
+  line-height: 1.6;
+}
+.info-country {
+  display: none;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.info-country.active {
+  display: block;
+  opacity: 1;
+  transform: translateX(0);
+}
+.info-flag {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.info-country-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--vs-offwhite);
+  margin-bottom: 16px;
+}
+.info-divider {
+  height: 1px;
+  background: var(--vs-red);
+  margin-bottom: 24px;
+}
+.info-angle {
+  margin-bottom: 24px;
+}
+.info-angle-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.info-angle-label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vs-offwhite);
+}
+.status-badge {
+  padding: 2px 10px;
+  border-radius: 2px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: inline-block;
+}
+.status-go {
+  background: rgba(46,156,106,0.15);
+  color: #2E9C6A;
+  border: 1px solid rgba(46,156,106,0.3);
+}
+.status-moderate {
+  background: rgba(232,148,58,0.15);
+  color: #E8943A;
+  border: 1px solid rgba(232,148,58,0.3);
+}
+.status-excluded {
+  background: rgba(232,64,64,0.15);
+  color: #E84040;
+  border: 1px solid rgba(232,64,64,0.3);
+}
+.info-reasoning {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--vs-warmgray);
+  line-height: 1.7;
+}
+
+/* ========== PAGE 3: SENTIMENT TIMELINE ========== */
+#page-3 {
+  background: var(--vs-black);
+  display: flex;
+  flex-direction: column;
+  padding-top: 80px;
+  padding-bottom: 20px;
+}
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 30px 60px 10px;
+}
+.timeline-header-left {}
+.timeline-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 52px;
+  color: var(--vs-red);
+  margin-bottom: 6px;
+}
+.timeline-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--vs-warmgray);
+}
+.timeline-header-right {
+  text-align: right;
+}
+.timeline-net-change {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 28px;
+  color: var(--risk-green);
+}
+.timeline-net-label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--vs-warmgray);
+  margin-top: 2px;
+}
+.timeline-chart-area {
+  flex: 1;
+  padding: 20px 60px 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#sentiment-svg {
+  width: 100%;
+  max-height: 420px;
+}
+.timeline-tooltip {
+  position: absolute;
+  background: #1A1A1A;
+  border: 1px solid rgba(200,16,46,0.3);
+  border-radius: 4px;
+  padding: 16px 20px;
+  max-width: 280px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 100;
+}
+.timeline-tooltip.visible { opacity: 1; }
+.tooltip-type-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.tooltip-meta {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  color: var(--vs-warmgray);
+  margin-bottom: 6px;
+}
+.tooltip-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--vs-offwhite);
+  margin-bottom: 8px;
+}
+.tooltip-desc {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--vs-warmgray);
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+.tooltip-bar-track {
+  height: 3px;
+  background: #3A3A3A;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.tooltip-bar-fill {
+  height: 100%;
+  background: var(--vs-red);
+  border-radius: 2px;
+}
+.timeline-callouts {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  padding: 16px 60px 28px;
+}
+.timeline-callout {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--vs-warmgray);
+}
+
+/* ========== PAGE 4: PERSONA CARDS ========== */
+#page-4 {
+  background: var(--vs-offwhite);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80px;
+  padding-bottom: 60px;
+}
+.personas-header {
+  text-align: center;
+  padding: 30px 60px 28px;
+  width: 100%;
+}
+.personas-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 52px;
+  color: #0D0D0D;
+  margin-bottom: 8px;
+}
+.personas-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  color: #5A5550;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: 280px 280px;
+  gap: 32px;
+  flex: 1;
+  align-content: center;
+  padding-bottom: 40px;
+}
+.card-container {
+  perspective: 1200px;
+  width: 280px;
+  height: 380px;
+  cursor: pointer;
+}
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-container:hover .card-inner {
+  transform: translateY(-4px);
+}
+.card-container.flipped:hover .card-inner {
+  transform: rotateY(180deg) translateY(-4px);
+}
+.card-container.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 4px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.card-back {
+  transform: rotateY(180deg);
+}
+.card-segment-label {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 4px;
+}
+.card-age {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  margin-bottom: 16px;
+}
+.card-divider {
+  height: 1px;
+  width: 100%;
+  background: var(--vs-red);
+  margin-bottom: 16px;
+}
+.card-descriptor {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.card-insight {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.7;
+  flex: 1;
+}
+.card-flip-hint {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  font-style: italic;
+  opacity: 0.4;
+  text-align: right;
+  transition: opacity 0.5s ease;
+}
+.card-container.flipped .card-flip-hint { opacity: 0; }
+
+/* Card back styles */
+.back-segment-label {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 16px;
+}
+.bpi-section { margin-bottom: 16px; }
+.bpi-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.bpi-brand {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 12px;
+  width: 65px;
+  flex-shrink: 0;
+}
+.bpi-bar-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bpi-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s ease;
+}
+.bpi-value {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  width: 28px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.back-divider {
+  height: 1px;
+  margin-bottom: 12px;
+}
+.converts-label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+.converts-list {
+  list-style: none;
+  padding: 0;
+}
+.converts-list li {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 6px;
+  padding-left: 12px;
+  position: relative;
+}
+.converts-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  opacity: 0.5;
+}
+
+/* ========== PAGE 5: GANTT ========== */
+#page-5 {
+  background: var(--vs-black);
+  display: flex;
+  flex-direction: column;
+  padding-top: 80px;
+  padding-bottom: 20px;
+}
+.gantt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 24px 60px 18px;
+}
+.gantt-header-left {}
+.gantt-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 52px;
+  color: var(--vs-offwhite);
+  margin-bottom: 4px;
+}
+.gantt-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--vs-warmgray);
+}
+.gantt-header-right {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 12px;
+  color: var(--vs-warmgray);
+  text-align: right;
+  line-height: 1.7;
+}
+.gantt-header-right strong {
+  color: var(--vs-offwhite);
+  font-weight: 500;
+}
+.gantt-chart-area {
+  flex: 1;
+  padding: 10px 40px 10px 0;
+  overflow: visible;
+  position: relative;
+  min-height: 380px;
+}
+#gantt-svg {
+  width: 100%;
+  min-height: 360px;
+}
+.gantt-tooltip {
+  position: absolute;
+  background: #1A1A1A;
+  border: 1px solid rgba(200,16,46,0.3);
+  border-radius: 4px;
+  padding: 10px 14px;
+  max-width: 300px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 100;
+  font-family: 'DM Sans', sans-serif;
+}
+.gantt-tooltip.visible { opacity: 1; }
+.gantt-tooltip-label {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--vs-offwhite);
+  margin-bottom: 4px;
+}
+.gantt-tooltip-duration {
+  font-weight: 300;
+  font-size: 11px;
+  color: var(--vs-warmgray);
+}
+.gantt-milestones {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 12px 60px 20px;
+  flex-shrink: 0;
+}
+.milestone-card {
+  background: #1A1A1A;
+  border-top: 2px solid var(--vs-red);
+  border-radius: 0 0 4px 4px;
+  padding: 16px 20px;
+  flex: 1;
+  max-width: 300px;
+}
+.milestone-week {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--vs-red);
+  margin-bottom: 6px;
+}
+.milestone-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--vs-offwhite);
+  margin-bottom: 6px;
+}
+.milestone-detail {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 12px;
+  color: var(--vs-warmgray);
+  line-height: 1.5;
+}
+
+/* ========== FOCUS STYLES ========== */
+*:focus-visible {
+  outline: 2px solid var(--vs-red);
+  outline-offset: 2px;
+}
+
+/* ========== MOBILE BANNER ========== */
+.mobile-banner {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--vs-red);
+  color: #fff;
+  text-align: center;
+  padding: 10px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  z-index: 2000;
+}
+@media (max-width: 900px) {
+  .mobile-banner { display: block; }
+  .pages-container { scroll-snap-type: none; }
+  .page { height: auto; min-height: 100vh; overflow: visible; }
+}
+
+/* ========== SVG CURSOR INTERACTIONS ========== */
+.node-interactive { cursor: pointer; }
+.gantt-bar-interactive { cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- Mobile Banner -->
+<div class="mobile-banner">Best viewed on desktop at 1280px+ width</div>
+
+<!-- Navigation -->
+<nav id="main-nav" aria-label="Page navigation">
+  <div class="nav-logo">Victoria's Secret</div>
+  <div class="nav-dots" role="tablist" aria-label="Page indicators">
+    <button class="nav-dot active" data-page="0" role="tab" aria-label="Page 1: Brand State" aria-selected="true"></button>
+    <button class="nav-dot" data-page="1" role="tab" aria-label="Page 2: Risk Map" aria-selected="false"></button>
+    <button class="nav-dot" data-page="2" role="tab" aria-label="Page 3: Sentiment" aria-selected="false"></button>
+    <button class="nav-dot" data-page="3" role="tab" aria-label="Page 4: Personas" aria-selected="false"></button>
+    <button class="nav-dot" data-page="4" role="tab" aria-label="Page 5: Rollout" aria-selected="false"></button>
+  </div>
+  <div class="nav-page-name" id="nav-page-name">Brand State</div>
+</nav>
+
+<!-- Pages Container -->
+<div class="pages-container" id="pages-container">
+
+  <!-- ====== PAGE 1: HERO ====== -->
+  <section class="page" id="page-1" aria-label="Brand State Overview">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-eyebrow section-heading">Team Venus · Summer Task #3</div>
+        <h1 class="hero-title section-heading">Victoria's Secret</h1>
+        <div class="hero-subtitle section-heading">Social Media &amp; Campaign Strategy</div>
+        <p class="hero-tagline section-heading">On the rebound, but not yet back. FY2025 revenue at $6.55B vs. a $7.5B peak. Brand sentiment at 72% positive — up from 44% in 2018. The next chapter starts here.</p>
+        <div class="hero-cta-strip section-heading">
+          <span class="hero-cta-item" onclick="scrollToSection(0)" aria-label="Go to Brand State"><span class="hero-cta-dot"></span>Brand State</span>
+          <span class="hero-cta-item" onclick="scrollToSection(1)" aria-label="Go to Risk Map"><span class="hero-cta-dot"></span>Risk Map</span>
+          <span class="hero-cta-item" onclick="scrollToSection(2)" aria-label="Go to Sentiment"><span class="hero-cta-dot"></span>Sentiment</span>
+          <span class="hero-cta-item" onclick="scrollToSection(3)" aria-label="Go to Personas"><span class="hero-cta-dot"></span>Personas</span>
+          <span class="hero-cta-item" onclick="scrollToSection(4)" aria-label="Go to Rollout"><span class="hero-cta-dot"></span>Rollout</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="metrics-grid">
+          <div class="metric-card" data-value="6.55" data-prefix="$" data-suffix="B" data-decimals="2">
+            <div class="metric-number" aria-label="$6.55B">$0</div>
+            <div class="metric-label">FY2025 Net Revenue</div>
+          </div>
+          <div class="metric-card" data-value="5" data-prefix="+" data-suffix="%" data-decimals="0">
+            <div class="metric-number" aria-label="+5%">+0%</div>
+            <div class="metric-label">Comparable Sales Growth YoY</div>
+          </div>
+          <div class="metric-card" data-value="89" data-prefix="" data-suffix="%" data-decimals="0">
+            <div class="metric-number" aria-label="89%">0%</div>
+            <div class="metric-label">US Brand Awareness</div>
+          </div>
+          <div class="metric-card" data-value="88" data-prefix="" data-suffix="M+" data-decimals="0">
+            <div class="metric-number" aria-label="88M+">0M+</div>
+            <div class="metric-label">Instagram Followers</div>
+          </div>
+          <div class="metric-card" data-value="30" data-prefix="" data-suffix="M+" data-decimals="0">
+            <div class="metric-number" aria-label="30M+">0M+</div>
+            <div class="metric-label">Loyalty Members</div>
+          </div>
+          <div class="metric-card" data-value="34" data-prefix="" data-suffix="B" data-decimals="0">
+            <div class="metric-number" aria-label="34B">0B</div>
+            <div class="metric-label">2025 Fashion Show Impressions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ticker-strip" aria-label="Scrolling brand statistics">
+      <div class="ticker-inner">
+        <span class="ticker-text">Brand Sentiment: 44% → 72% positive (2018–2025)<span class="ticker-sep"></span>US Intimates Market Share: ~20% steady<span class="ticker-sep"></span>Member Conversion Lift: +25% vs non-members<span class="ticker-sep"></span>2024 Fashion Show: 2,000+ creators · 66M engagements · 414M video views<span class="ticker-sep"></span>PINK TikTok: +4M followers in one month post-2025 show<span class="ticker-sep"></span></span>
+        <span class="ticker-text">Brand Sentiment: 44% → 72% positive (2018–2025)<span class="ticker-sep"></span>US Intimates Market Share: ~20% steady<span class="ticker-sep"></span>Member Conversion Lift: +25% vs non-members<span class="ticker-sep"></span>2024 Fashion Show: 2,000+ creators · 66M engagements · 414M video views<span class="ticker-sep"></span>PINK TikTok: +4M followers in one month post-2025 show<span class="ticker-sep"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PAGE 2: RISK MAP ====== -->
+  <section class="page" id="page-2" aria-label="Global Risk Map">
+    <div class="map-header">
+      <h2 class="map-title section-heading">Global Risk Map</h2>
+      <div class="map-legend section-heading">
+        <div class="map-legend-item"><div class="map-legend-dot" style="background:#2E9C6A"></div>Go</div>
+        <div class="map-legend-item"><div class="map-legend-dot" style="background:#E8943A"></div>Moderate</div>
+        <div class="map-legend-item"><div class="map-legend-dot" style="background:#E84040"></div>Excluded</div>
+      </div>
+    </div>
+    <div class="map-body">
+      <div class="map-container">
+        <div class="map-loading" id="map-loading">Loading map…</div>
+        <div id="chartdiv"></div>
+      </div>
+      <div class="info-panel" id="info-panel">
+        <div class="info-default" id="info-default">
+          <p>Click any country on the map to explore campaign risk assessment</p>
+        </div>
+        <div class="info-country" id="info-country"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PAGE 3: SENTIMENT TIMELINE ====== -->
+  <section class="page" id="page-3" aria-label="Brand Sentiment Timeline">
+    <div class="timeline-header">
+      <div class="timeline-header-left">
+        <h2 class="timeline-title section-heading">Brand Sentiment</h2>
+        <p class="timeline-subtitle section-heading">2018–2025: click any moment to reveal what happened</p>
+      </div>
+      <div class="timeline-header-right section-heading">
+        <div class="timeline-net-change">+28 pts</div>
+        <div class="timeline-net-label">44% → 72%</div>
+      </div>
+    </div>
+    <div class="timeline-chart-area">
+      <svg id="sentiment-svg" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid meet" aria-label="Brand sentiment chart from 2018 to 2025"></svg>
+      <div class="timeline-tooltip" id="timeline-tooltip"></div>
+    </div>
+    <div class="timeline-callouts section-heading">
+      <span class="timeline-callout">5 controversies</span>
+      <span class="timeline-callout">3 reinventions</span>
+      <span class="timeline-callout">1 show changed everything</span>
+    </div>
+  </section>
+
+  <!-- ====== PAGE 4: PERSONAS ====== -->
+  <section class="page" id="page-4" aria-label="Audience Personas">
+    <div class="personas-header">
+      <h2 class="personas-title section-heading">Who Are We Talking To?</h2>
+      <p class="personas-subtitle section-heading">Click any card to reveal brand preference data and conversion levers</p>
+    </div>
+    <div class="cards-grid">
+
+      <!-- Card 1: Gen Z -->
+      <div class="card-container" onclick="this.classList.toggle('flipped')" aria-label="Gen Z persona card — click to flip">
+        <div class="card-inner">
+          <div class="card-front" style="background:#0D0D0D; box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+            <div class="card-segment-label" style="color:var(--vs-red);">Gen Z</div>
+            <div class="card-age" style="color:var(--vs-warmgray);">18–26</div>
+            <div class="card-divider"></div>
+            <div class="card-descriptor" style="color:var(--vs-offwhite);">Nostalgic Curiosity</div>
+            <p class="card-insight" style="color:#B8B0A8;">52.6M+ TikTok views of 'walking into VS in 2025'. No body-image baggage from the 2000s era. They never hated VS — they just didn't know it yet. Genuinely convertible.</p>
+            <div class="card-flip-hint" style="color:var(--vs-warmgray);">click to see the numbers ↓</div>
+          </div>
+          <div class="card-back" style="background:var(--vs-red);">
+            <div class="back-segment-label" style="color:#FAF6F1;">Gen Z</div>
+            <div class="bpi-section">
+              <div class="bpi-row"><span class="bpi-brand" style="color:rgba(255,255,255,0.8)">VS</span><div class="bpi-bar-track" style="background:rgba(255,255,255,0.2)"><div class="bpi-bar-fill" style="background:#FAF6F1;width:55%"></div></div><span class="bpi-value" style="color:rgba(255,255,255,0.8)">55</span></div>
+              <div class="bpi-row"><span class="bpi-brand" style="color:rgba(255,255,255,0.8)">Savage X</span><div class="bpi-bar-track" style="background:rgba(255,255,255,0.2)"><div class="bpi-bar-fill" style="background:#FAF6F1;width:72%"></div></div><span class="bpi-value" style="color:rgba(255,255,255,0.8)">72</span></div>
+              <div class="bpi-row"><span class="bpi-brand" style="color:rgba(255,255,255,0.8)">Skims</span><div class="bpi-bar-track" style="background:rgba(255,255,255,0.2)"><div class="bpi-bar-fill" style="background:#FAF6F1;width:68%"></div></div><span class="bpi-value" style="color:rgba(255,255,255,0.8)">68</span></div>
+              <div class="bpi-row"><span class="bpi-brand" style="color:rgba(255,255,255,0.8)">Aerie</span><div class="bpi-bar-track" style="background:rgba(255,255,255,0.2)"><div class="bpi-bar-fill" style="background:#FAF6F1;width:60%"></div></div><span class="bpi-value" style="color:rgba(255,255,255,0.8)">60</span></div>
+            </div>
+            <div class="back-divider" style="background:rgba(255,255,255,0.2)"></div>
+            <div class="converts-label" style="color:#FAF6F1;">What Converts Them</div>
+            <ul class="converts-list" style="color:rgba(255,255,255,0.85)">
+              <li>TikTok product virality — corsets, Bombshell, PINK hauls</li>
+              <li>Angel nostalgia callbacks — they find it aesthetically fresh</li>
+              <li>Shoppable content tied to show moments</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Millennials -->
+      <div class="card-container" onclick="this.classList.toggle('flipped')" aria-label="Millennials persona card — click to flip">
+        <div class="card-inner">
+          <div class="card-front" style="background:#2A1A1F; box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+            <div class="card-segment-label" style="color:var(--vs-red);">Millennials</div>
+            <div class="card-age" style="color:var(--vs-warmgray);">27–40</div>
+            <div class="card-divider"></div>
+            <div class="card-descriptor" style="color:var(--vs-offwhite);">The Wounded Core</div>
+            <p class="card-insight" style="color:#B8B0A8;">Grew up absorbing the Fantasy Bra era's beauty standards. Trust must be earned, not assumed. UK cohort carries additional Epstein association damage. They want VS to be good — but they need proof.</p>
+            <div class="card-flip-hint" style="color:var(--vs-warmgray);">click to see the numbers ↓</div>
+          </div>
+          <div class="card-back" style="background:var(--vs-offwhite);">
+            <div class="back-segment-label" style="color:#0D0D0D;">Millennials</div>
+            <div class="bpi-section">
+              <div class="bpi-row"><span class="bpi-brand" style="color:#0D0D0D">VS</span><div class="bpi-bar-track" style="background:#D0C8C0"><div class="bpi-bar-fill" style="background:#0D0D0D;width:58%"></div></div><span class="bpi-value" style="color:#0D0D0D">58</span></div>
+              <div class="bpi-row"><span class="bpi-brand" style="color:#0D0D0D">Savage X</span><div class="bpi-bar-track" style="background:#D0C8C0"><div class="bpi-bar-fill" style="background:#0D0D0D;width:60%"></div></div><span class="bpi-value" style="color:#0D0D0D">60</span></div>
+              <div class="bpi-row"><span class="bpi-brand" style="color:#0D0D0D">Skims</span><div class="bpi-bar-track" style="background:#D0C8C0"><div class="bpi-bar-fill" style="background:#0D0D0D;width:65%"></div></div><span class="bpi-value" style="color:#0D0D0D">65</span></div>
+              <div class="bpi-row"><span class="bpi-brand" style="color:#0D0D0D">Aerie</span><div class="bpi-bar-track" style="background:#D0C8C0"><div class="bpi-bar-fill" style="background:#0D0D0D;width:52%"></div></div><span class="bpi-value" style="color:#0D0D0D">52</span></div>
+            </div>
+            <div class="back-divider" style="background:#D0C8C0"></div>
+            <div class="converts-label" style="color:#0D0D0D;">What Converts Them</div>
+            <ul class="converts-list" style="color:#5A5550">
+              <li>Radical transparency — owning the past without grovelling</li>
+              <li>Female-directed, female-produced campaigns (non-negotiable)</li>
+              <li>Authentic model storytelling, not performative inclusivity</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Men — Gifting -->
+      <div class="card-container" onclick="this.classList.toggle('flipped')" aria-label="Men gifting segment persona card — click to flip">
+        <div class="card-inner">
+          <div class="card-front" style="background:var(--vs-offwhite); border: 1px solid #D0C8C0; box-shadow: 0 8px 32px rgba(0,0,0,0.08);">
+            <div class="card-segment-label" style="color:var(--vs-red);">Men — Gifting</div>
+            <div class="card-age" style="color:#5A5550;">All ages</div>
+            <div class="card-divider"></div>
+            <div class="card-descriptor" style="color:#0D0D0D;">The Loyal Default</div>
+            <p class="card-insight" style="color:#5A5550;">VS dominates the gifting category. 78/100 brand preference index — the highest of any segment. Gift sets, in-store experience, instant brand recognition. This segment is stable and undisrupted. Protect it.</p>
+            <div class="card-flip-hint" style="color:#5A5550;">click to see the numbers ↓</div>
+          </div>
+          <div class="card-back" style="background:#0D0D0D;">
+            <div class="back-segment-label" style="color:var(--vs-offwhite);">Men — Gifting</div>
+            <div class="bpi-section">
+              <div class="bpi-row"><span class="bpi-brand" style="color:rgba(255,255,255,0.8)">VS</span><div class="bpi-bar-track" style="background:rgba(255,255,255,0.15)"><div class="bpi-bar-fill" style="background:var(--vs-offwhite);width:78%"></div></div><span class="bpi-value" style="color:rgba(255,255,255,0.8)">78</span></div>
+              <div class="bpi-row"><span class="bpi-brand" style="color:rgba(255,255,255,0.8)">Savage X</span><div class="bpi-bar-track" style="background:rgba(255,255,255,0.15)"><div class="bpi-bar-fill" style="background:var(--vs-offwhite);width:22%"></div></div><span class="bpi-value" style="color:rgba(255,255,255,0.8)">22</span></div>
+              <div class="bpi-row"><span class="bpi-brand" style="color:rgba(255,255,255,0.8)">Skims</span><div class="bpi-bar-track" style="background:rgba(255,255,255,0.15)"><div class="bpi-bar-fill" style="background:var(--vs-offwhite);width:35%"></div></div><span class="bpi-value" style="color:rgba(255,255,255,0.8)">35</span></div>
+              <div class="bpi-row"><span class="bpi-brand" style="color:rgba(255,255,255,0.8)">Aerie</span><div class="bpi-bar-track" style="background:rgba(255,255,255,0.15)"><div class="bpi-bar-fill" style="background:var(--vs-offwhite);width:15%"></div></div><span class="bpi-value" style="color:rgba(255,255,255,0.8)">15</span></div>
+            </div>
+            <div class="back-divider" style="background:rgba(255,255,255,0.15)"></div>
+            <div class="converts-label" style="color:var(--vs-offwhite);">What Converts Them</div>
+            <ul class="converts-list" style="color:rgba(255,255,255,0.85)">
+              <li>In-store gift wrapping and seasonal campaigns</li>
+              <li>Gift set bundles with clear price-point signalling</li>
+              <li>Brand recognisability — do not confuse them with a rebrand</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: LGBTQ+ -->
+      <div class="card-container" onclick="this.classList.toggle('flipped')" aria-label="LGBTQ+ persona card — click to flip">
+        <div class="card-inner">
+          <div class="card-front" style="background:#0D0D0D; box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+            <div class="card-segment-label" style="color:var(--vs-red);">LGBTQ+</div>
+            <div class="card-age" style="color:var(--vs-warmgray);">All ages</div>
+            <div class="card-divider"></div>
+            <div class="card-descriptor" style="color:var(--vs-offwhite);">Cautious Optimism</div>
+            <p class="card-insight" style="color:#B8B0A8;">2024 trans model inclusion acknowledged with 'prove-it' scepticism. Savage X Fenty is seen as authentically inclusive — VS as catching up. Not hostile. Not convinced. The verdict is open.</p>
+            <div class="card-flip-hint" style="color:var(--vs-warmgray);">click to see the numbers ↓</div>
+          </div>
+          <div class="card-back" style="background:#1A2A1A;">
+            <div class="back-segment-label" style="color:var(--vs-offwhite);">LGBTQ+</div>
+            <div class="bpi-section">
+              <div class="bpi-row"><span class="bpi-brand" style="color:rgba(255,255,255,0.8)">VS</span><div class="bpi-bar-track" style="background:rgba(255,255,255,0.15)"><div class="bpi-bar-fill" style="background:var(--vs-offwhite);width:28%"></div></div><span class="bpi-value" style="color:rgba(255,255,255,0.8)">28</span></div>
+              <div class="bpi-row"><span class="bpi-brand" style="color:rgba(255,255,255,0.8)">Savage X</span><div class="bpi-bar-track" style="background:rgba(255,255,255,0.15)"><div class="bpi-bar-fill" style="background:var(--vs-offwhite);width:82%"></div></div><span class="bpi-value" style="color:rgba(255,255,255,0.8)">82</span></div>
+              <div class="bpi-row"><span class="bpi-brand" style="color:rgba(255,255,255,0.8)">Skims</span><div class="bpi-bar-track" style="background:rgba(255,255,255,0.15)"><div class="bpi-bar-fill" style="background:var(--vs-offwhite);width:45%"></div></div><span class="bpi-value" style="color:rgba(255,255,255,0.8)">45</span></div>
+              <div class="bpi-row"><span class="bpi-brand" style="color:rgba(255,255,255,0.8)">Aerie</span><div class="bpi-bar-track" style="background:rgba(255,255,255,0.15)"><div class="bpi-bar-fill" style="background:var(--vs-offwhite);width:50%"></div></div><span class="bpi-value" style="color:rgba(255,255,255,0.8)">50</span></div>
+            </div>
+            <div class="back-divider" style="background:rgba(255,255,255,0.15)"></div>
+            <div class="converts-label" style="color:var(--vs-offwhite);">What Converts Them</div>
+            <ul class="converts-list" style="color:rgba(255,255,255,0.85)">
+              <li>Sustained multi-campaign commitment — not a single gesture</li>
+              <li>Structural casting change, not campaign-level tokenism</li>
+              <li>Avoid the Bud Light failure mode: no political statement without earned cultural capital</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== PAGE 5: GANTT TIMELINE ====== -->
+  <section class="page" id="page-5" aria-label="Campaign Launch Timeline">
+    <div class="gantt-header">
+      <div class="gantt-header-left">
+        <h2 class="gantt-title section-heading">The Rollout</h2>
+        <p class="gantt-subtitle section-heading">Dual-track campaign activation: 36-week window</p>
+      </div>
+      <div class="gantt-header-right section-heading">
+        <strong>$400–700M</strong> incremental revenue target · <strong>24-month</strong> window<br>
+        Based on Dove + Aerie 15–20% uplift precedent
+      </div>
+    </div>
+    <div class="gantt-chart-area">
+      <svg id="gantt-svg" preserveAspectRatio="xMinYMin meet" aria-label="Campaign Gantt chart showing 36-week rollout"></svg>
+      <div class="gantt-tooltip" id="gantt-tooltip"></div>
+    </div>
+    <div class="gantt-milestones section-heading">
+      <div class="milestone-card">
+        <div class="milestone-week">Week 20</div>
+        <div class="milestone-name">Megan Fox Reel</div>
+        <div class="milestone-detail">Angle A + F simultaneous zero-context launch</div>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-week">Week 24</div>
+        <div class="milestone-name">Dua + Zara Collab</div>
+        <div class="milestone-detail">'Before the Show' drops — 80M+ direct reach</div>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-week">Week 28+</div>
+        <div class="milestone-name">Markets Activated</div>
+        <div class="milestone-detail">5 independent regions live — India/Korea/ME adapted</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- amCharts CDN -->
+<script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/map.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/geodata/worldLow.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const riskData = {
+  US: { name: "United States", flag: "🇺🇸", mapColor: "#2E9C6A", angles: { A: { status: "moderate", label: "Moderate Risk", reasoning: "Political backlash is manageable — conservative noise actually generates earned media. Female-directed production is non-negotiable." }, C: { status: "go", label: "Go", reasoning: "Low risk. Self-directed satire plays well with US media culture. 'We Know What You Think' is designed for this market." }, F: { status: "go", label: "Go", reasoning: "Low risk. Fantasy world-building has zero controversy exposure. Prestige positioning works here." } } },
+  GB: { name: "United Kingdom", flag: "🇬🇧", mapColor: "#E8943A", angles: { A: { status: "moderate", label: "Moderate Risk", reasoning: "ASA (Advertising Standards Authority) will scrutinise sensual imagery carefully. Tabloid amplification risk is real. UK millennials carry additional Epstein-association baggage." }, C: { status: "go", label: "Go", reasoning: "Low risk. British media culture appreciates dry self-aware humour. Angle C's satirical tone lands naturally here." }, F: { status: "go", label: "Go", reasoning: "Low risk. Zero ASA exposure. Luxury fashion positioning is strong in UK premium market." } } },
+  BR: { name: "Brazil", flag: "🇧🇷", mapColor: "#2E9C6A", angles: { A: { status: "go", label: "Go", reasoning: "Lowest global risk. Highest organic cultural alignment with VS's sensuality positioning anywhere in the world. Brazil is a priority launch market for Angle A." }, C: { status: "moderate", label: "Moderate Risk", reasoning: "US brand-drama may not translate culturally. Localisation of influencer landscape needed before deploying documentary format." }, F: { status: "go", label: "Go", reasoning: "Low risk. Cinematic fantasy positioning resonates strongly. Brazil is a secondary target for Dua Lipa/Zara Larsson collab." } } },
+  IN: { name: "India", flag: "🇮🇳", mapColor: "#E8943A", angles: { A: { status: "excluded", label: "Excluded", reasoning: "High risk. Explicit imagery without careful cultural framing risks ASCI (Advertising Standards Council of India) complaints and organised boycotts. Angle A is excluded for above-the-line India media." }, C: { status: "moderate", label: "Moderate Risk", reasoning: "Localise influencer landscape very carefully. Self-critical brand narrative may not have sufficient cultural resonance without local adaptation." }, F: { status: "go", label: "Go", reasoning: "Low risk. Luxury aspiration resonates strongly in metro markets. Independent India-specific creative required — cannot export global campaign." } } },
+  KR: { name: "South Korea", flag: "🇰🇷", mapColor: "#E84040", angles: { A: { status: "excluded", label: "Excluded", reasoning: "High risk. K-beauty's minimalist, clean aesthetic is in direct tension with VS's maximalist sensuality positioning. Angle A would feel culturally jarring without deep local rework." }, C: { status: "moderate", label: "Moderate Risk", reasoning: "Documentary format has some traction but self-critical brand narrative needs careful localisation for Korean media culture." }, F: { status: "moderate", label: "Moderate Risk", reasoning: "Must align with K-fashion's specific luxury aesthetic codes. Cannot simply port global Angle F — requires alignment with local luxury fashion sensibility." } } },
+  AE: { name: "UAE", flag: "🇦🇪", mapColor: "#E84040", angles: { A: { status: "excluded", label: "Excluded (Above-the-Line)", reasoning: "Sensual imagery is excluded from above-the-line media in UAE. No broadcast, OOH, or print deployment of Angle A in Middle East markets." }, C: { status: "excluded", label: "High Risk", reasoning: "Regulatory scrutiny likely. Brand self-criticism and controversy-referencing format creates significant risk with UAE media authorities." }, F: { status: "moderate", label: "Moderate (Adapted)", reasoning: "A modesty-forward luxury sub-narrative is required. Angle F can deploy but must strip any sensuality cues and reframe purely as aspirational luxury. Think Dior, not Victoria's Secret." } } },
+  SA: { name: "Saudi Arabia", flag: "🇸🇦", mapColor: "#E84040", angles: { A: { status: "excluded", label: "Excluded", reasoning: "Same exclusion as UAE for above-the-line media. Sensual imagery is not deployable." }, C: { status: "excluded", label: "High Risk", reasoning: "Regulatory and cultural risk is high. The docu-series format references brand controversies that have no relevant cultural context and significant regulatory exposure." }, F: { status: "moderate", label: "Moderate (Adapted)", reasoning: "Modesty-forward luxury sub-narrative only. Fully independent creative required — cannot share any footage or imagery with global Angle F." } } },
+  CN: { name: "China", flag: "🇨🇳", mapColor: "#E84040", angles: { A: { status: "excluded", label: "Excluded", reasoning: "Very high risk. Content will be suppressed on Douyin and WeChat. The 2017 Shanghai Fashion Show was a defining failure — models were denied visas. VS has no rebuilt trust with Chinese regulators." }, C: { status: "excluded", label: "High Risk", reasoning: "Brand self-criticism will be weaponised by nationalistic commentary. This format is uniquely dangerous in China's current social media environment." }, F: { status: "moderate", label: "Moderate (Fully Independent)", reasoning: "Requires fully independent China-specific creative — cannot be a global campaign export. Any connection to the international VS brand narrative will be scrutinised. Start from scratch with local production." } } },
+  SE: { name: "Sweden", flag: "🇸🇪", mapColor: "#2E9C6A", angles: { A: { status: "go", label: "Go", reasoning: "Strong alignment with female empowerment messaging. Zara Larsson's home market — organic cultural fit for the collab campaign." }, C: { status: "go", label: "Go", reasoning: "Low risk. Scandinavian media culture is receptive to self-aware brand satire." }, F: { status: "go", label: "Go", reasoning: "Low risk. Premium fashion positioning resonates strongly in Swedish premium market." } } },
+  DE: { name: "Germany", flag: "🇩🇪", mapColor: "#2E9C6A", angles: { A: { status: "moderate", label: "Moderate", reasoning: "Secondary market for Angle A. Consumer culture is receptive but regulatory environment requires careful execution." }, C: { status: "go", label: "Go", reasoning: "Low risk. Docu-series format has strong precedent in German media consumption habits." }, F: { status: "go", label: "Go", reasoning: "Primary target for Dua Lipa collab international reach. Strong German luxury market alignment." } } },
+  AU: { name: "Australia", flag: "🇦🇺", mapColor: "#2E9C6A", angles: { A: { status: "go", label: "Go", reasoning: "Secondary market. Cultural alignment with Angle A's sensuality-positive messaging is strong." }, C: { status: "go", label: "Low Risk", reasoning: "Australian media culture is receptive to self-aware brand communication." }, F: { status: "go", label: "Go", reasoning: "Secondary market for collab. Low risk, strong aspirational fashion positioning." } } }
+};
+
+const timelineData = [
+  { year: 2018, score: 44, type: "crisis", title: "Ed Razek Comments", description: "CMO publicly excludes trans and plus-size models from Fashion Show. Backlash is immediate. Savage X Fenty launches same year, directly positioned as the alternative. Razek resigns 2019.", month: "Q4" },
+  { year: 2019, score: 31, type: "crisis", title: "Epstein-Wexner Connection", description: "Les Wexner's broad financial power of attorney to Jeffrey Epstein surfaces publicly. Hits hardest with educated, socially aware UK millennials. Fashion Show cancelled the same year — seen as retreat, not creative evolution.", month: "Q2" },
+  { year: 2020, score: 29, type: "crisis", title: "COVID + Show Cancellation", description: "The show that defined lingerie marketing for 24 years is gone. Revenue collapse during COVID. Competitors fill the cultural gap VS vacated.", month: "Q1" },
+  { year: 2021, score: 38, type: "mixed", title: "The VS Collective", description: "Angels concept retired. Megan Rapinoe, Priyanka Chopra, others introduced. Reads as performative to most audiences. Rapinoe's political associations alienate core customer base. Brand lost identity without finding a new one.", month: "Q2" },
+  { year: 2022, score: 43, type: "neutral", title: "Quiet Rebuilding", description: "No major cultural moments. Brand focuses on operational restructuring. PINK begins its gradual operational separation. Revenue stabilises but does not grow.", month: "Q2" },
+  { year: 2023, score: 48, type: "mixed", title: "The Tour '23 Documentary", description: "High production values, unclear messaging. Promised fashion spectacle, delivered art film. Gen Z responded with confusion. Models remained thin while campaign claimed inclusivity — the contradiction undermined the effort.", month: "Q3" },
+  { year: 2024, score: 61, type: "win", title: "Fashion Show Returns", description: "The comeback. 34 billion media impressions — strongest cultural moment since 2010. Lisa (BLACKPINK) performs Moonlit Floor. Adriana Lima returns. Angel Reese bridges fashion and sports audiences. 2,000+ creators activated: 66M engagements, 414M video views.", month: "Q4" },
+  { year: 2025, score: 72, type: "win", title: "Brand Momentum", description: "+5% comparable sales growth. 88M+ Instagram followers (#2 fashion brand globally). 30M+ active loyalty members converting at 25% higher than non-members. The rebound is real — but pre-COVID peak of $7.5B revenue has not been reclaimed.", month: "Q2" }
+];
+
+const ganttData = [
+  { track: "Angle F — Fantasy", color: "#C9A84C", items: [
+    { label: "Pre-production (Baz Luhrmann / Matsoukas)", start: 1, end: 8 },
+    { label: "Global shoot — 5 markets", start: 9, end: 14 },
+    { label: "Post-production", start: 14, end: 20 },
+    { label: "GLOBAL LAUNCH — Angle F", start: 20, end: 21, type: "launch" },
+    { label: "Press & editorial seeding (Vogue, Harper's)", start: 21, end: 28 },
+    { label: "Ongoing — 250–400M impressions window", start: 21, end: 36 }
+  ]},
+  { track: "Angle A — Provocateur", color: "#C8102E", items: [
+    { label: "Female director selection + production brief", start: 4, end: 8 },
+    { label: "Megan Fox shoot (recreate Transformers image)", start: 10, end: 12 },
+    { label: "US/UK/Brazil market creative adaptation", start: 12, end: 18 },
+    { label: "MEGAN FOX REEL LAUNCH — Zero context drop", start: 20, end: 21, type: "launch" },
+    { label: "48-hour brand silence window", start: 20, end: 22, type: "silence" },
+    { label: "US/UK/Brazil live — 300–500M impressions target", start: 22, end: 34 }
+  ]},
+  { track: "Dua + Zara Collab", color: "#B8B0A8", items: [
+    { label: "Artist negotiation + creative alignment", start: 1, end: 6 },
+    { label: "Commissioned original track — co-written, unreleased", start: 6, end: 14 },
+    { label: "Hero film shoot (Melina Matsoukas directing)", start: 14, end: 18 },
+    { label: "Capsule collection production", start: 8, end: 22 },
+    { label: "COLLAB LAUNCH — 'Before the Show' hero film", start: 24, end: 25, type: "launch" },
+    { label: "TikTok 'Dress Like It's Yours' activation", start: 24, end: 32 },
+    { label: "Radical Glamour + Never Gonna Hold Back capsules ship", start: 26, end: 30 }
+  ]},
+  { track: "Market Activations", color: "#2E9C6A", items: [
+    { label: "US, UK, Brazil — Angle A goes live", start: 22, end: 36 },
+    { label: "Sweden + Germany — Zara/Dua reach activation", start: 25, end: 34 },
+    { label: "India — Angle F independent creative only", start: 28, end: 36 },
+    { label: "Australia — secondary collab market", start: 26, end: 36 },
+    { label: "China — fully independent creative (separate brief)", start: 30, end: 36 }
+  ]},
+  { track: "Social & CRM Flywheel", color: "#E8943A", items: [
+    { label: "Creator seeding program — 2,000+ roster", start: 18, end: 36 },
+    { label: "'Unsolicited Opinions' TikTok series begins", start: 20, end: 36 },
+    { label: "Unretouched Catalogue mailer — nostalgia drop", start: 22, end: 24 },
+    { label: "Loyalty member personalised re-engagement sequence", start: 24, end: 36 },
+    { label: "PINK separate Gen Z TikTok activation", start: 16, end: 36 }
+  ]}
+];
+
+const pageNames = ["Brand State", "Risk Map", "Sentiment", "Personas", "The Rollout"];
+const darkPages = [0, 2, 4]; // indices of dark-bg pages
+
+// ============================================================
+// 1. AMCHARTS MAP
+// ============================================================
+(function initMap() {
+  const root = am5.Root.new("chartdiv");
+  root.setThemes([am5themes_Animated.new(root)]);
+
+  const chart = root.container.children.push(am5map.MapChart.new(root, {
+    panX: "rotateX",
+    panY: "none",
+    projection: am5map.geoNaturalEarth1(),
+    homeGeoPoint: { longitude: 10, latitude: 20 }
+  }));
+
+  const polygonSeries = chart.series.push(am5map.MapPolygonSeries.new(root, {
+    geoJSON: am5geodata_worldLow,
+    exclude: ["AQ"]
+  }));
+
+  polygonSeries.mapPolygons.template.setAll({
+    fill: am5.color(0x2A2A2A),
+    stroke: am5.color(0x0D0D0D),
+    strokeWidth: 0.5,
+    tooltipText: "{name}",
+    interactive: true,
+    templateField: "polygonSettings"
+  });
+
+  polygonSeries.mapPolygons.template.states.create("hover", {
+    fill: am5.color(0x3A3A3A)
+  });
+
+  // Set country colors
+  const countryColors = {};
+  for (const [code, data] of Object.entries(riskData)) {
+    countryColors[code] = data.mapColor;
+  }
+
+  polygonSeries.mapPolygons.template.adapters.add("fill", function(fill, target) {
+    const id = target.dataItem.get("id");
+    if (countryColors[id]) {
+      return am5.color(countryColors[id]);
+    }
+    return fill;
+  });
+
+  polygonSeries.mapPolygons.template.adapters.add("tooltipText", function(text, target) {
+    const id = target.dataItem.get("id");
+    if (riskData[id]) {
+      return riskData[id].name + " — Click for details";
+    }
+    return "{name}";
+  });
+
+  // Hover states for data countries
+  polygonSeries.mapPolygons.template.states.create("hover", {});
+  polygonSeries.mapPolygons.template.adapters.add("cursorOverStyle", function(style, target) {
+    const id = target.dataItem.get("id");
+    if (riskData[id]) {
+      return "pointer";
+    }
+    return style;
+  });
+
+  polygonSeries.mapPolygons.template.events.on("click", function(ev) {
+    const id = ev.target.dataItem.get("id");
+    if (riskData[id]) {
+      showCountryInfo(id);
+    }
+  });
+
+  // Background
+  chart.set("background", am5.Rectangle.new(root, {
+    fill: am5.color(0x0D1117),
+    fillOpacity: 1
+  }));
+
+  // Remove loading state
+  polygonSeries.events.on("datavalidated", function() {
+    document.getElementById("map-loading").style.display = "none";
+  });
+})();
+
+function showCountryInfo(code) {
+  const data = riskData[code];
+  const infoDefault = document.getElementById("info-default");
+  const infoCountry = document.getElementById("info-country");
+
+  infoDefault.style.display = "none";
+
+  const statusClass = { go: "status-go", moderate: "status-moderate", excluded: "status-excluded" };
+
+  let html = `
+    <div class="info-flag">${data.flag}</div>
+    <div class="info-country-name">${data.name}</div>
+    <div class="info-divider"></div>
+  `;
+
+  for (const [angle, info] of Object.entries(data.angles)) {
+    const cls = statusClass[info.status] || "status-excluded";
+    html += `
+      <div class="info-angle">
+        <div class="info-angle-header">
+          <span class="info-angle-label">Angle ${angle}</span>
+          <span class="status-badge ${cls}">${info.label}</span>
+        </div>
+        <p class="info-reasoning">${info.reasoning}</p>
+      </div>
+    `;
+  }
+
+  infoCountry.innerHTML = html;
+
+  // Trigger animation
+  infoCountry.classList.remove("active");
+  void infoCountry.offsetWidth; // force reflow
+  infoCountry.classList.add("active");
+}
+
+
+// ============================================================
+// 2. SENTIMENT TIMELINE SVG
+// ============================================================
+(function buildSentimentChart() {
+  const svg = document.getElementById("sentiment-svg");
+  const ns = "http://www.w3.org/2000/svg";
+
+  const vbW = 1200, vbH = 380;
+  const padL = 80, padR = 80, padT = 40, padB = 60;
+  const chartW = vbW - padL - padR;
+  const chartH = vbH - padT - padB;
+
+  const minScore = 0, maxScore = 100;
+  const years = timelineData.map(d => d.year);
+  const minYear = Math.min(...years), maxYear = Math.max(...years);
+
+  function xPos(year) { return padL + ((year - minYear) / (maxYear - minYear)) * chartW; }
+  function yPos(score) { return padT + chartH - ((score - minScore) / (maxScore - minScore)) * chartH; }
+
+  // Gradient for area fill
+  const defs = document.createElementNS(ns, "defs");
+  const lg = document.createElementNS(ns, "linearGradient");
+  lg.id = "areaGrad";
+  lg.setAttribute("x1", "0"); lg.setAttribute("y1", "0");
+  lg.setAttribute("x2", "0"); lg.setAttribute("y2", "1");
+  const stop1 = document.createElementNS(ns, "stop");
+  stop1.setAttribute("offset", "0%");
+  stop1.setAttribute("stop-color", "rgba(200,16,46,0.18)");
+  const stop2 = document.createElementNS(ns, "stop");
+  stop2.setAttribute("offset", "100%");
+  stop2.setAttribute("stop-color", "rgba(200,16,46,0)");
+  lg.appendChild(stop1);
+  lg.appendChild(stop2);
+  defs.appendChild(lg);
+  svg.appendChild(defs);
+
+  // Axis line
+  const axisLine = document.createElementNS(ns, "line");
+  axisLine.setAttribute("x1", padL); axisLine.setAttribute("y1", padT + chartH);
+  axisLine.setAttribute("x2", vbW - padR); axisLine.setAttribute("y2", padT + chartH);
+  axisLine.setAttribute("stroke", "#2A2A2A"); axisLine.setAttribute("stroke-width", "1");
+  svg.appendChild(axisLine);
+
+  // Compute points
+  const points = timelineData.map(d => ({ x: xPos(d.year), y: yPos(d.score), ...d }));
+
+  // Build smooth path
+  function smoothPath(pts) {
+    if (pts.length < 2) return "";
+    let d = `M ${pts[0].x},${pts[0].y}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const tension = 0.3;
+      const cp1x = p1.x + (p2.x - p0.x) * tension;
+      const cp1y = p1.y + (p2.y - p0.y) * tension;
+      const cp2x = p2.x - (p3.x - p1.x) * tension;
+      const cp2y = p2.y - (p3.y - p1.y) * tension;
+      d += ` C ${cp1x},${cp1y} ${cp2x},${cp2y} ${p2.x},${p2.y}`;
+    }
+    return d;
+  }
+
+  const pathD = smoothPath(points);
+
+  // Area fill
+  const areaPath = document.createElementNS(ns, "path");
+  const baseY = padT + chartH;
+  areaPath.setAttribute("d", pathD + ` L ${points[points.length-1].x},${baseY} L ${points[0].x},${baseY} Z`);
+  areaPath.setAttribute("fill", "url(#areaGrad)");
+  svg.appendChild(areaPath);
+
+  // Glow path
+  const glowPath = document.createElementNS(ns, "path");
+  glowPath.setAttribute("d", pathD);
+  glowPath.setAttribute("fill", "none");
+  glowPath.setAttribute("stroke", "rgba(200,16,46,0.3)");
+  glowPath.setAttribute("stroke-width", "8");
+  glowPath.setAttribute("stroke-linecap", "round");
+  svg.appendChild(glowPath);
+
+  // Main path
+  const mainPath = document.createElementNS(ns, "path");
+  mainPath.setAttribute("d", pathD);
+  mainPath.setAttribute("fill", "none");
+  mainPath.setAttribute("stroke", "#C8102E");
+  mainPath.setAttribute("stroke-width", "2");
+  mainPath.setAttribute("stroke-linecap", "round");
+  svg.appendChild(mainPath);
+
+  // Nodes + labels
+  const typeColors = { crisis: "#E84040", win: "#2E9C6A", mixed: "#E8943A", neutral: "#555" };
+
+  points.forEach((pt, i) => {
+    const g = document.createElementNS(ns, "g");
+    g.classList.add("node-interactive");
+    g.setAttribute("role", "button");
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("aria-label", `${pt.year}: ${pt.title} — Sentiment ${pt.score}%`);
+
+    // Outer ring
+    if (pt.type !== "neutral") {
+      const outerRing = document.createElementNS(ns, "circle");
+      outerRing.setAttribute("cx", pt.x); outerRing.setAttribute("cy", pt.y);
+      outerRing.setAttribute("r", "10");
+      outerRing.setAttribute("fill", "none");
+      outerRing.setAttribute("stroke", typeColors[pt.type]);
+      outerRing.setAttribute("stroke-width", "1.5");
+      outerRing.setAttribute("opacity", "0.4");
+      outerRing.style.transition = "r 0.2s ease, opacity 0.2s ease";
+      outerRing.classList.add("outer-ring");
+      g.appendChild(outerRing);
+    }
+
+    // Main dot
+    const dot = document.createElementNS(ns, "circle");
+    dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+    dot.setAttribute("r", "6");
+    dot.setAttribute("fill", "#0D0D0D");
+    dot.setAttribute("stroke", "#C8102E");
+    dot.setAttribute("stroke-width", "2");
+    dot.style.transition = "r 0.2s ease";
+    dot.classList.add("main-dot");
+    g.appendChild(dot);
+
+    // Year label
+    const yearLabel = document.createElementNS(ns, "text");
+    yearLabel.setAttribute("x", pt.x);
+    yearLabel.setAttribute("y", pt.y + 28);
+    yearLabel.setAttribute("text-anchor", "middle");
+    yearLabel.setAttribute("fill", "#F5F0EB");
+    yearLabel.setAttribute("font-family", "DM Sans, sans-serif");
+    yearLabel.setAttribute("font-weight", "500");
+    yearLabel.setAttribute("font-size", "13");
+    yearLabel.textContent = pt.year;
+    g.appendChild(yearLabel);
+
+    // Score label
+    const scoreLabel = document.createElementNS(ns, "text");
+    scoreLabel.setAttribute("x", pt.x);
+    scoreLabel.setAttribute("y", pt.y + 42);
+    scoreLabel.setAttribute("text-anchor", "middle");
+    scoreLabel.setAttribute("fill", "#B8B0A8");
+    scoreLabel.setAttribute("font-family", "DM Sans, sans-serif");
+    scoreLabel.setAttribute("font-weight", "300");
+    scoreLabel.setAttribute("font-size", "11");
+    scoreLabel.textContent = pt.score + "%";
+    g.appendChild(scoreLabel);
+
+    // Hit area (invisible larger circle for easier clicking)
+    const hitArea = document.createElementNS(ns, "circle");
+    hitArea.setAttribute("cx", pt.x); hitArea.setAttribute("cy", pt.y);
+    hitArea.setAttribute("r", "20");
+    hitArea.setAttribute("fill", "transparent");
+    hitArea.setAttribute("stroke", "none");
+    g.appendChild(hitArea);
+
+    // Hover interactions
+    const tooltip = document.getElementById("timeline-tooltip");
+
+    function showTooltip() {
+      const mainDot = g.querySelector(".main-dot");
+      const outerRing = g.querySelector(".outer-ring");
+      if (mainDot) mainDot.setAttribute("r", "9");
+      if (outerRing) { outerRing.setAttribute("r", "14"); outerRing.setAttribute("opacity", "0.6"); }
+
+      const typeBadgeColors = { crisis: "background:rgba(232,64,64,0.15);color:#E84040;border:1px solid rgba(232,64,64,0.3)", win: "background:rgba(46,156,106,0.15);color:#2E9C6A;border:1px solid rgba(46,156,106,0.3)", mixed: "background:rgba(232,148,58,0.15);color:#E8943A;border:1px solid rgba(232,148,58,0.3)", neutral: "background:rgba(85,85,85,0.15);color:#888;border:1px solid rgba(85,85,85,0.3)" };
+      const typeLabels = { crisis: "Crisis", win: "Win", mixed: "Mixed", neutral: "Neutral" };
+
+      tooltip.innerHTML = `
+        <span class="tooltip-type-badge" style="${typeBadgeColors[pt.type]};padding:2px 8px;border-radius:2px;display:inline-block;margin-bottom:6px;">${typeLabels[pt.type]}</span>
+        <div class="tooltip-meta">${pt.year} · ${pt.month}</div>
+        <div class="tooltip-title">${pt.title}</div>
+        <div class="tooltip-desc">${pt.description}</div>
+        <div class="tooltip-bar-track"><div class="tooltip-bar-fill" style="width:${pt.score}%"></div></div>
+      `;
+
+      // Position tooltip
+      const svgRect = svg.getBoundingClientRect();
+      const svgW = svgRect.width, svgH = svgRect.height;
+      const scaleX = svgW / vbW, scaleY = svgH / vbW * (vbW / vbH); // aspect ratio
+      const computedScale = svgW / vbW;
+
+      const tooltipX = pt.x * computedScale;
+      const tooltipY = pt.y * (svgH / vbH);
+
+      tooltip.style.left = Math.min(Math.max(tooltipX - 140, 10), svgW - 290) + "px";
+      tooltip.style.top = (tooltipY - 220) + "px";
+      tooltip.classList.add("visible");
+    }
+
+    function hideTooltip() {
+      const mainDot = g.querySelector(".main-dot");
+      const outerRing = g.querySelector(".outer-ring");
+      if (mainDot) mainDot.setAttribute("r", "6");
+      if (outerRing) { outerRing.setAttribute("r", "10"); outerRing.setAttribute("opacity", "0.4"); }
+      setTimeout(() => { if (!g.matches(":hover")) tooltip.classList.remove("visible"); }, 200);
+    }
+
+    g.addEventListener("mouseenter", showTooltip);
+    g.addEventListener("mouseleave", hideTooltip);
+    g.addEventListener("focus", showTooltip);
+    g.addEventListener("blur", hideTooltip);
+    g.addEventListener("click", showTooltip);
+
+    svg.appendChild(g);
+  });
+})();
+
+
+// ============================================================
+// 3. GANTT CHART
+// ============================================================
+(function buildGanttChart() {
+  const svg = document.getElementById("gantt-svg");
+  const ns = "http://www.w3.org/2000/svg";
+
+  const totalWeeks = 36;
+  const labelW = 160;
+  const headerH = 28;
+  const trackH = 60;
+  const trackGap = 1;
+  const totalTracks = ganttData.length;
+
+  // Compute max items per track to determine sub-row spacing
+  const maxItemsPerTrack = ganttData.map(t => t.items.length);
+
+  const totalH = headerH + totalTracks * (trackH + trackGap) + 10;
+  const totalW = 1200;
+  svg.setAttribute("viewBox", `0 0 ${totalW} ${totalH}`);
+
+  const chartW = totalW - labelW;
+  const weekW = chartW / totalWeeks;
+
+  // Week headers
+  const weekLabels = [1, 4, 8, 12, 16, 20, 24, 28, 32, 36];
+  weekLabels.forEach(w => {
+    const x = labelW + (w - 0.5) * weekW;
+    const text = document.createElementNS(ns, "text");
+    text.setAttribute("x", x);
+    text.setAttribute("y", headerH - 8);
+    text.setAttribute("text-anchor", "middle");
+    text.setAttribute("fill", "#3A3A3A");
+    text.setAttribute("font-family", "DM Sans, sans-serif");
+    text.setAttribute("font-weight", "300");
+    text.setAttribute("font-size", "10");
+    text.textContent = `W${w}`;
+    svg.appendChild(text);
+  });
+
+  // Grid lines
+  for (let w = 1; w <= totalWeeks; w++) {
+    const x = labelW + (w - 1) * weekW;
+    const line = document.createElementNS(ns, "line");
+    line.setAttribute("x1", x); line.setAttribute("y1", headerH);
+    line.setAttribute("x2", x); line.setAttribute("y2", totalH);
+    line.setAttribute("stroke", "#1A1A1A"); line.setAttribute("stroke-width", "0.5");
+    svg.appendChild(line);
+  }
+
+  // "NOW" indicator at Week 5
+  const nowX = labelW + 4.5 * weekW;
+  const nowLine = document.createElementNS(ns, "line");
+  nowLine.setAttribute("x1", nowX); nowLine.setAttribute("y1", headerH);
+  nowLine.setAttribute("x2", nowX); nowLine.setAttribute("y2", totalH);
+  nowLine.setAttribute("stroke", "#C8102E"); nowLine.setAttribute("stroke-width", "1");
+  nowLine.setAttribute("stroke-dasharray", "4,3");
+  svg.appendChild(nowLine);
+
+  const nowLabel = document.createElementNS(ns, "text");
+  nowLabel.setAttribute("x", nowX); nowLabel.setAttribute("y", headerH - 2);
+  nowLabel.setAttribute("text-anchor", "middle");
+  nowLabel.setAttribute("fill", "#C8102E");
+  nowLabel.setAttribute("font-family", "DM Sans, sans-serif");
+  nowLabel.setAttribute("font-weight", "300");
+  nowLabel.setAttribute("font-size", "10");
+  nowLabel.textContent = "NOW";
+  svg.appendChild(nowLabel);
+
+  const tooltip = document.getElementById("gantt-tooltip");
+
+  // Tracks
+  ganttData.forEach((track, ti) => {
+    const trackY = headerH + ti * (trackH + trackGap);
+
+    // Track background
+    const bg = document.createElementNS(ns, "rect");
+    bg.setAttribute("x", 0); bg.setAttribute("y", trackY);
+    bg.setAttribute("width", totalW); bg.setAttribute("height", trackH);
+    bg.setAttribute("fill", ti % 2 === 0 ? "rgba(255,255,255,0.015)" : "transparent");
+    svg.appendChild(bg);
+
+    // Label area — color-coded left border
+    const labelBorder = document.createElementNS(ns, "rect");
+    labelBorder.setAttribute("x", 0); labelBorder.setAttribute("y", trackY);
+    labelBorder.setAttribute("width", 3); labelBorder.setAttribute("height", trackH);
+    labelBorder.setAttribute("fill", track.color);
+    svg.appendChild(labelBorder);
+
+    // Track label
+    const label = document.createElementNS(ns, "text");
+    label.setAttribute("x", 14); label.setAttribute("y", trackY + trackH / 2 + 4);
+    label.setAttribute("fill", "#B8B0A8");
+    label.setAttribute("font-family", "DM Sans, sans-serif");
+    label.setAttribute("font-weight", "300");
+    label.setAttribute("font-size", "10");
+    label.setAttribute("letter-spacing", "0.05em");
+    // Truncate if needed
+    const labelText = track.track.length > 22 ? track.track.substring(0, 20) + "…" : track.track;
+    label.textContent = labelText;
+    svg.appendChild(label);
+
+    // Items — distribute vertically within track
+    const itemCount = track.items.length;
+    const barH = Math.min(20, (trackH - 8) / Math.min(itemCount, 3));
+    const subRowH = trackH / Math.min(itemCount, 6);
+
+    track.items.forEach((item, ii) => {
+      const barX = labelW + (item.start - 1) * weekW;
+      const barW = (item.end - item.start) * weekW;
+      // Stack items using modular sub-rows
+      const row = ii;
+      const rowsNeeded = itemCount;
+      const availableH = trackH - 6;
+      const myBarH = Math.min(18, availableH / rowsNeeded - 2);
+      const barY = trackY + 3 + row * (myBarH + 2);
+
+      const isLaunch = item.type === "launch";
+      const isSilence = item.type === "silence";
+
+      const g = document.createElementNS(ns, "g");
+      g.classList.add("gantt-bar-interactive");
+
+      if (isSilence) {
+        // Dashed border bar
+        const defs = svg.querySelector("defs") || (() => { const d = document.createElementNS(ns, "defs"); svg.insertBefore(d, svg.firstChild); return d; })();
+        const patId = `silence-${ti}-${ii}`;
+        const pat = document.createElementNS(ns, "pattern");
+        pat.id = patId;
+        pat.setAttribute("width", "6"); pat.setAttribute("height", "6");
+        pat.setAttribute("patternUnits", "userSpaceOnUse");
+        pat.setAttribute("patternTransform", "rotate(45)");
+        const patLine = document.createElementNS(ns, "line");
+        patLine.setAttribute("x1", "0"); patLine.setAttribute("y1", "0");
+        patLine.setAttribute("x2", "0"); patLine.setAttribute("y2", "6");
+        patLine.setAttribute("stroke", `rgba(200,16,46,0.2)`);
+        patLine.setAttribute("stroke-width", "3");
+        pat.appendChild(patLine);
+        defs.appendChild(pat);
+
+        const rect = document.createElementNS(ns, "rect");
+        rect.setAttribute("x", barX); rect.setAttribute("y", barY);
+        rect.setAttribute("width", Math.max(barW, 4)); rect.setAttribute("height", myBarH);
+        rect.setAttribute("rx", "2");
+        rect.setAttribute("fill", `url(#${patId})`);
+        rect.setAttribute("stroke", "rgba(200,16,46,0.5)");
+        rect.setAttribute("stroke-width", "1");
+        rect.setAttribute("stroke-dasharray", "4,2");
+        g.appendChild(rect);
+      } else {
+        const rect = document.createElementNS(ns, "rect");
+        rect.setAttribute("x", barX); rect.setAttribute("y", barY);
+        rect.setAttribute("width", Math.max(barW, 4)); rect.setAttribute("height", isLaunch ? Math.min(myBarH + 4, 24) : myBarH);
+        rect.setAttribute("rx", isLaunch ? "2" : "3");
+        if (isLaunch) {
+          rect.setAttribute("fill", track.color);
+          rect.setAttribute("y", barY - 2);
+        } else {
+          const hex = track.color;
+          const r = parseInt(hex.slice(1,3),16), gr = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+          rect.setAttribute("fill", `rgba(${r},${gr},${b},0.25)`);
+          rect.setAttribute("stroke", `rgba(${r},${gr},${b},0.5)`);
+          rect.setAttribute("stroke-width", "1");
+        }
+        g.appendChild(rect);
+      }
+
+      // Bar label
+      if (barW > 30) {
+        const text = document.createElementNS(ns, "text");
+        text.setAttribute("x", barX + 6);
+        text.setAttribute("y", barY + myBarH / 2 + 3);
+        text.setAttribute("fill", isLaunch ? "#FAF6F1" : track.color);
+        text.setAttribute("font-family", "DM Sans, sans-serif");
+        text.setAttribute("font-weight", "300");
+        text.setAttribute("font-size", "9");
+        // Truncate label
+        const maxChars = Math.floor(barW / 5);
+        const displayLabel = (isLaunch ? "◆ " : "") + (item.label.length > maxChars ? item.label.substring(0, maxChars - 1) + "…" : item.label);
+        text.textContent = displayLabel;
+        // Clip
+        text.setAttribute("clip-path", `inset(0 0 0 0)`);
+        g.appendChild(text);
+
+        // Clip rect for text
+        const clipId = `clip-${ti}-${ii}`;
+        let defs = svg.querySelector("defs");
+        if (!defs) { defs = document.createElementNS(ns, "defs"); svg.insertBefore(defs, svg.firstChild); }
+        const clipPath = document.createElementNS(ns, "clipPath");
+        clipPath.id = clipId;
+        const clipRect = document.createElementNS(ns, "rect");
+        clipRect.setAttribute("x", barX); clipRect.setAttribute("y", barY);
+        clipRect.setAttribute("width", barW - 8); clipRect.setAttribute("height", myBarH + 4);
+        clipPath.appendChild(clipRect);
+        defs.appendChild(clipPath);
+        text.setAttribute("clip-path", `url(#${clipId})`);
+      }
+
+      // Tooltip on hover
+      g.addEventListener("mouseenter", function(e) {
+        const svgRect = svg.getBoundingClientRect();
+        const scale = svgRect.width / totalW;
+        tooltip.innerHTML = `
+          <div class="gantt-tooltip-label">${item.label}</div>
+          <div class="gantt-tooltip-duration">Week ${item.start} → Week ${item.end} (${item.end - item.start} weeks)</div>
+        `;
+        const tx = barX * scale;
+        const ty = barY * (svgRect.height / totalH) - 60;
+        tooltip.style.left = Math.min(tx, svgRect.width - 310) + "px";
+        tooltip.style.top = Math.max(ty, 0) + "px";
+        tooltip.classList.add("visible");
+      });
+      g.addEventListener("mouseleave", function() {
+        tooltip.classList.remove("visible");
+      });
+
+      svg.appendChild(g);
+    });
+  });
+})();
+
+
+// ============================================================
+// 4. NAVIGATION
+// ============================================================
+let currentSection = 0;
+const pagesContainer = document.getElementById("pages-container");
+const pages = document.querySelectorAll(".page");
+const dots = document.querySelectorAll(".nav-dot");
+const navEl = document.getElementById("main-nav");
+const pageNameEl = document.getElementById("nav-page-name");
+
+function scrollToSection(index) {
+  if (index < 0 || index >= pages.length) return;
+  pagesContainer.scrollTo({ top: pages[index].offsetTop, behavior: "smooth" });
+}
+
+// Dot click
+dots.forEach(dot => {
+  dot.addEventListener("click", () => {
+    scrollToSection(parseInt(dot.dataset.page));
+  });
+});
+
+// Keyboard navigation
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+    e.preventDefault();
+    scrollToSection(currentSection + 1);
+  }
+  if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+    e.preventDefault();
+    scrollToSection(currentSection - 1);
+  }
+});
+
+// Intersection observer for current section + nav styling + section animations
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = Array.from(pages).indexOf(entry.target);
+      currentSection = idx;
+
+      // Update dots
+      dots.forEach((d, i) => {
+        d.classList.toggle("active", i === idx);
+        d.setAttribute("aria-selected", i === idx ? "true" : "false");
+      });
+
+      // Update page name
+      pageNameEl.textContent = pageNames[idx];
+
+      // Update nav style
+      const isLight = !darkPages.includes(idx);
+      navEl.classList.toggle("light-nav", isLight);
+
+      // Animate section headings
+      entry.target.querySelectorAll(".section-heading").forEach((el, i) => {
+        setTimeout(() => el.classList.add("visible"), i * 80);
+      });
+    }
+  });
+}, { root: pagesContainer, threshold: 0.3 });
+
+pages.forEach(page => sectionObserver.observe(page));
+
+
+// ============================================================
+// 5. PAGE 1 COUNTERS + CARD ANIMATION
+// ============================================================
+let countersAnimated = false;
+
+function animateCounters() {
+  if (countersAnimated) return;
+  countersAnimated = true;
+
+  const cards = document.querySelectorAll(".metric-card");
+  cards.forEach((card, i) => {
+    setTimeout(() => {
+      card.classList.add("animated");
+
+      const numEl = card.querySelector(".metric-number");
+      const target = parseFloat(card.dataset.value);
+      const prefix = card.dataset.prefix || "";
+      const suffix = card.dataset.suffix || "";
+      const decimals = parseInt(card.dataset.decimals) || 0;
+
+      const duration = 1800;
+      const start = performance.now();
+
+      function ease(x) { return 1 - Math.pow(1 - x, 3); }
+
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = ease(progress);
+        const current = eased * target;
+
+        numEl.textContent = prefix + current.toFixed(decimals) + suffix;
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+
+      requestAnimationFrame(update);
+    }, i * 80);
+  });
+}
+
+// Trigger counters when page 1 is visible
+const heroObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounters();
+    }
+  });
+}, { root: pagesContainer, threshold: 0.2 });
+heroObserver.observe(document.getElementById("page-1"));
+
+// Initial trigger
+setTimeout(() => {
+  document.querySelectorAll("#page-1 .section-heading").forEach((el, i) => {
+    setTimeout(() => el.classList.add("visible"), i * 80);
+  });
+  animateCounters();
+}, 300);
+
+</script>
+</body>
+</html>
